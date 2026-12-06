@@ -4,12 +4,14 @@ set -eu
 FEATURE_ID="claude-code-cli"
 SHARE_DIR="/usr/local/share/${FEATURE_ID}"
 PERSIST_DIR="/dc/claude"
-INSTALL_BIN="/usr/local/bin/claude"
+INSTALL_DIR="/usr/local/bin"
+INSTALL_BIN="${INSTALL_DIR}/claude"
 CLAUDE_INSTALLER_URL="https://claude.ai/install.sh"
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 
 VERSION="${VERSION:-stable}"
 PERSIST="${PERSIST:-true}"
+BYPASSSHORTCUT="${BYPASSSHORTCUT:-}"
 
 if [ "$(id -u)" -ne 0 ]; then
     echo "ERROR: ${FEATURE_ID} install.sh must run as root." >&2
@@ -75,7 +77,16 @@ append_line_if_missing() {
     fi
 }
 
-echo "Activating feature '${FEATURE_ID}' (version=${VERSION}, persist=${PERSIST})"
+echo "Activating feature '${FEATURE_ID}' (version=${VERSION}, persist=${PERSIST}, bypassShortcut=${BYPASSSHORTCUT})"
+
+if [ -n "$BYPASSSHORTCUT" ]; then
+    case "$BYPASSSHORTCUT" in
+        *[!A-Za-z0-9._-]*|claude)
+            echo "ERROR: Invalid bypassShortcut '${BYPASSSHORTCUT}'. Must be a simple command name (letters, digits, '.', '_', '-') and not 'claude'." >&2
+            exit 1
+            ;;
+    esac
+fi
 
 ensure_dependencies
 
@@ -96,8 +107,17 @@ if [ ! -e "$SOURCE_BIN" ]; then
     exit 1
 fi
 
-install -d -m 0755 "$(dirname "$INSTALL_BIN")"
+install -d -m 0755 "$INSTALL_DIR"
 install -m 0755 "$(readlink -f "$SOURCE_BIN")" "$INSTALL_BIN"
+
+if [ -n "$BYPASSSHORTCUT" ]; then
+    SHORTCUT_BIN="${INSTALL_DIR}/${BYPASSSHORTCUT}"
+    cat > "$SHORTCUT_BIN" <<EOF
+#!/bin/sh
+exec "${INSTALL_BIN}" --dangerously-skip-permissions "\$@"
+EOF
+    chmod 0755 "$SHORTCUT_BIN"
+fi
 
 mkdir -p "$SHARE_DIR"
 cat > "${SHARE_DIR}/config.env" <<EOF

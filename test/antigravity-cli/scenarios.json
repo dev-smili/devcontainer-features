@@ -12,5 +12,13 @@
                 "persist": false
             }
         }
+    },
+    "bypass_shortcut": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "antigravity-cli": {
+                "bypassShortcut": "gem"
+            }
+        }
     }
 }

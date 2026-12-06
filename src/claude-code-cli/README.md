@@ -17,6 +17,7 @@ Installs Claude Code CLI (claude), the Anthropic VS Code extension, and optional
 |-----|-----|-----|-----|
 | version | Claude Code release channel ('stable' or 'latest') or a specific version (e.g., '2.1.58'). | string | stable |
 | persist | Persist Claude Code authentication, settings, and history across devcontainers via a shared Docker named volume. | boolean | true |
+| bypassShortcut | Optional shortcut command name to install in /usr/local/bin that runs claude with --dangerously-skip-permissions (e.g., 'cc'). Leave empty to disable. | string | - |
 
 ## Customizations
 
@@ -27,7 +28,8 @@ Installs Claude Code CLI (claude), the Anthropic VS Code extension, and optional
 ## What this feature installs
 
 - **CLI**: Native `claude` binary at `/usr/local/bin/claude` via `https://claude.ai/install.sh` (no Node.js dependency required).
-- **VS Code Extension**: `anthropic.claude-code`
+- **Bypass Shortcut (`bypassShortcut`, default `""`)**: Optional wrapper script in `/usr/local/bin/<bypassShortcut>` (e.g., `cc`) that runs `claude --dangerously-skip-permissions`. Disabled by default.
+- **VS Code Extension**: `anthropic.claude-code` (to opt out in a project's `devcontainer.json`, add `"-anthropic.claude-code"` to `customizations.vscode.extensions`)
 - **Persistence (`persist`, default `true`)**:
   - Mounts the shared Docker named volume `claude-code-cli-config` at `/dc/claude`.
   - Sets `CLAUDE_CONFIG_DIR=/dc/claude` in shell profiles and symlinks `~/.claude` and `~/.claude.json` into `/dc/claude` during container creation so your login, settings, and history persist across new devcontainers and rebuilds.

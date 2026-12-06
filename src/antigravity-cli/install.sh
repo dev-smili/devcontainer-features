@@ -10,6 +10,7 @@ AGY_INSTALLER_URL="https://antigravity.google/cli/install.sh"
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 
 PERSIST="${PERSIST:-true}"
+BYPASSSHORTCUT="${BYPASSSHORTCUT:-}"
 
 if [ "$(id -u)" -ne 0 ]; then
     echo "ERROR: ${FEATURE_ID} install.sh must run as root." >&2
@@ -67,7 +68,16 @@ download_file() {
     fi
 }
 
-echo "Activating feature '${FEATURE_ID}' (persist=${PERSIST})"
+echo "Activating feature '${FEATURE_ID}' (persist=${PERSIST}, bypassShortcut=${BYPASSSHORTCUT})"
+
+if [ -n "$BYPASSSHORTCUT" ]; then
+    case "$BYPASSSHORTCUT" in
+        *[!A-Za-z0-9._-]*|agy)
+            echo "ERROR: Invalid bypassShortcut '${BYPASSSHORTCUT}'. Must be a simple command name (letters, digits, '.', '_', '-') and not 'agy'." >&2
+            exit 1
+            ;;
+    esac
+fi
 
 ensure_dependencies
 
@@ -86,6 +96,15 @@ HOME="$TMP_HOME" bash "$INSTALLER" --dir "$INSTALL_DIR"
 if [ ! -x "$INSTALL_BIN" ]; then
     echo "ERROR: Antigravity CLI installer did not produce ${INSTALL_BIN}." >&2
     exit 1
+fi
+
+if [ -n "$BYPASSSHORTCUT" ]; then
+    SHORTCUT_BIN="${INSTALL_DIR}/${BYPASSSHORTCUT}"
+    cat > "$SHORTCUT_BIN" <<EOF
+#!/bin/sh
+exec "${INSTALL_BIN}" --dangerously-skip-permissions "\$@"
+EOF
+    chmod 0755 "$SHORTCUT_BIN"
 fi
 
 mkdir -p "$SHARE_DIR"
