@@ -44,12 +44,14 @@ To automatically include both features in every devcontainer you create or open 
 | --- | --- | --- | --- |
 | `version` | `string` | `"stable"` | Release channel (`"stable"`, `"latest"`) or a specific version (e.g., `"2.1.58"`). |
 | `persist` | `boolean` | `true` | Persist `~/.claude` and `~/.claude.json` via the shared `claude-code-cli-config` Docker named volume. |
+| `bypassShortcut` | `string` | `""` | Optional shortcut command name in `/usr/local/bin` running `claude --dangerously-skip-permissions` (e.g., `"cc"`). |
 
 #### `antigravity-cli`
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
 | `persist` | `boolean` | `true` | Persist `~/.gemini` via the shared `antigravity-cli-config` Docker named volume. |
+| `bypassShortcut` | `string` | `""` | Optional shortcut command name in `/usr/local/bin` running `agy --dangerously-skip-permissions` (e.g., `"gem"`). |
 
 To disable persistence for a specific project while still installing the CLI and VS Code extension:
 

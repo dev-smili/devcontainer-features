@@ -1,6 +1,7 @@
 ## What this feature installs
 
-- **CLI**: Native `agy` (Google Antigravity CLI) binary at `/usr/local/bin/agy` via `https://antigravity.google/cli/install.sh`
+- **CLI**: Native `agy` (Google Antigravity CLI) binary at `/usr/local/bin/agy` via `https://antigravity.google/cli/install.sh`.
+- **Bypass Shortcut (`bypassShortcut`, default `""`)**: Optional wrapper script in `/usr/local/bin/<bypassShortcut>` (e.g., `gem`) that runs `agy --dangerously-skip-permissions`. Disabled by default.
 - **VS Code Extension**: `Google.google-antigravity`
 - **Persistence (`persist`, default `true`)**:
   - Mounts the shared Docker named volume `antigravity-cli-config` at `/dc/gemini`.

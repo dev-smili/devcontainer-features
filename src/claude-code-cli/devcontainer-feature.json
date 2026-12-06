@@ -1,6 +1,6 @@
 {
   "id": "claude-code-cli",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Claude Code CLI",
   "description": "Installs Claude Code CLI (claude), the Anthropic VS Code extension, and optionally persists login and configuration across devcontainers.",
   "documentationURL": "https://github.com/dev-smili/devcontainer-features/tree/main/src/claude-code-cli",
@@ -26,6 +26,14 @@
       "type": "boolean",
       "default": true,
       "description": "Persist Claude Code authentication, settings, and history across devcontainers via a shared Docker named volume."
+    },
+    "bypassShortcut": {
+      "type": "string",
+      "proposals": [
+        "cc"
+      ],
+      "default": "",
+      "description": "Optional shortcut command name to install in /usr/local/bin that runs claude with --dangerously-skip-permissions (e.g., 'cc'). Leave empty to disable."
     }
   },
   "mounts": [

@@ -16,6 +16,7 @@ Installs Google Antigravity CLI (agy), the Google Antigravity VS Code extension,
 | Options Id | Description | Type | Default Value |
 |-----|-----|-----|-----|
 | persist | Persist Antigravity CLI authentication, settings, and history across devcontainers via a shared Docker named volume. | boolean | true |
+| bypassShortcut | Optional shortcut command name to install in /usr/local/bin that runs agy with --dangerously-skip-permissions (e.g., 'gem'). Leave empty to disable. | string | - |
 
 ## Customizations
 
@@ -25,7 +26,8 @@ Installs Google Antigravity CLI (agy), the Google Antigravity VS Code extension,
 
 ## What this feature installs
 
-- **CLI**: Native `agy` (Google Antigravity CLI) binary at `/usr/local/bin/agy` via `https://antigravity.google/cli/install.sh`
+- **CLI**: Native `agy` (Google Antigravity CLI) binary at `/usr/local/bin/agy` via `https://antigravity.google/cli/install.sh`.
+- **Bypass Shortcut (`bypassShortcut`, default `""`)**: Optional wrapper script in `/usr/local/bin/<bypassShortcut>` (e.g., `gem`) that runs `agy --dangerously-skip-permissions`. Disabled by default.
 - **VS Code Extension**: `Google.google-antigravity`
 - **Persistence (`persist`, default `true`)**:
   - Mounts the shared Docker named volume `antigravity-cli-config` at `/dc/gemini`.

@@ -1,6 +1,7 @@
 ## What this feature installs
 
 - **CLI**: Native `claude` binary at `/usr/local/bin/claude` via `https://claude.ai/install.sh` (no Node.js dependency required).
+- **Bypass Shortcut (`bypassShortcut`, default `""`)**: Optional wrapper script in `/usr/local/bin/<bypassShortcut>` (e.g., `cc`) that runs `claude --dangerously-skip-permissions`. Disabled by default.
 - **VS Code Extension**: `anthropic.claude-code`
 - **Persistence (`persist`, default `true`)**:
   - Mounts the shared Docker named volume `claude-code-cli-config` at `/dc/claude`.
