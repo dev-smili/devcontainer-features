@@ -1,0 +1,16 @@
+{
+    "default_persistence": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "claude-code-cli": {}
+        }
+    },
+    "no_persistence": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "claude-code-cli": {
+                "persist": false
+            }
+        }
+    }
+}

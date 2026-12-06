@@ -1,0 +1,8 @@
+## What this feature installs
+
+- **CLI**: Native `claude` binary at `/usr/local/bin/claude` via `https://claude.ai/install.sh` (no Node.js dependency required).
+- **VS Code Extension**: `anthropic.claude-code`
+- **Persistence (`persist`, default `true`)**:
+  - Mounts the shared Docker named volume `claude-code-cli-config` at `/dc/claude`.
+  - Sets `CLAUDE_CONFIG_DIR=/dc/claude` in shell profiles and symlinks `~/.claude` and `~/.claude.json` into `/dc/claude` during container creation so your login, settings, and history persist across new devcontainers and rebuilds.
+  - Set `"persist": false` to keep `~/.claude` and `~/.claude.json` ephemeral inside the container.

@@ -1,0 +1,43 @@
+{
+  "id": "antigravity-cli",
+  "version": "1.0.0",
+  "name": "Antigravity CLI",
+  "description": "Installs Google Antigravity CLI (agy), the Google Antigravity VS Code extension, and optionally persists login and configuration across devcontainers.",
+  "documentationURL": "https://github.com/dev-smili/devcontainer-features/tree/main/src/antigravity-cli",
+  "licenseURL": "https://github.com/dev-smili/devcontainer-features/blob/main/LICENSE",
+  "keywords": [
+    "antigravity",
+    "agy",
+    "gemini",
+    "google",
+    "ai",
+    "cli"
+  ],
+  "options": {
+    "persist": {
+      "type": "boolean",
+      "default": true,
+      "description": "Persist Antigravity CLI authentication, settings, and history across devcontainers via a shared Docker named volume."
+    }
+  },
+  "mounts": [
+    {
+      "source": "antigravity-cli-config",
+      "target": "/dc/gemini",
+      "type": "volume"
+    }
+  ],
+  "onCreateCommand": {
+    "antigravity-cli-setup": "/usr/local/share/antigravity-cli/on-create.sh"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Google.google-antigravity"
+      ]
+    }
+  },
+  "installsAfter": [
+    "ghcr.io/devcontainers/features/common-utils"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+    "all_features": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "claude-code-cli": {},
+            "antigravity-cli": {}
+        }
+    }
+}

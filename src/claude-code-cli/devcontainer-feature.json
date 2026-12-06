@@ -1,0 +1,51 @@
+{
+  "id": "claude-code-cli",
+  "version": "1.0.0",
+  "name": "Claude Code CLI",
+  "description": "Installs Claude Code CLI (claude), the Anthropic VS Code extension, and optionally persists login and configuration across devcontainers.",
+  "documentationURL": "https://github.com/dev-smili/devcontainer-features/tree/main/src/claude-code-cli",
+  "licenseURL": "https://github.com/dev-smili/devcontainer-features/blob/main/LICENSE",
+  "keywords": [
+    "claude",
+    "claude-code",
+    "anthropic",
+    "ai",
+    "cli"
+  ],
+  "options": {
+    "version": {
+      "type": "string",
+      "proposals": [
+        "stable",
+        "latest"
+      ],
+      "default": "stable",
+      "description": "Claude Code release channel ('stable' or 'latest') or a specific version (e.g., '2.1.58')."
+    },
+    "persist": {
+      "type": "boolean",
+      "default": true,
+      "description": "Persist Claude Code authentication, settings, and history across devcontainers via a shared Docker named volume."
+    }
+  },
+  "mounts": [
+    {
+      "source": "claude-code-cli-config",
+      "target": "/dc/claude",
+      "type": "volume"
+    }
+  ],
+  "onCreateCommand": {
+    "claude-code-cli-setup": "/usr/local/share/claude-code-cli/on-create.sh"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code"
+      ]
+    }
+  },
+  "installsAfter": [
+    "ghcr.io/devcontainers/features/common-utils"
+  ]
+}

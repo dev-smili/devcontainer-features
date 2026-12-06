@@ -1,0 +1,16 @@
+{
+    "default_persistence": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "antigravity-cli": {}
+        }
+    },
+    "no_persistence": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "antigravity-cli": {
+                "persist": false
+            }
+        }
+    }
+}

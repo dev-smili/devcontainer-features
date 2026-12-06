@@ -1,0 +1,9 @@
+## What this feature installs
+
+- **CLI**: Native `agy` (Google Antigravity CLI) binary at `/usr/local/bin/agy` via `https://antigravity.google/cli/install.sh`
+- **VS Code Extension**: `Google.google-antigravity`
+- **Persistence (`persist`, default `true`)**:
+  - Mounts the shared Docker named volume `antigravity-cli-config` at `/dc/gemini`.
+  - Symlinks `~/.gemini` to `/dc/gemini` during container creation so Antigravity CLI settings, history, and file-based tokens persist across new devcontainers and rebuilds.
+  - Set `"persist": false` to keep `~/.gemini` ephemeral inside the container.
+  - **Note on headless Linux containers**: You can also authenticate headlessly via Application Default Credentials (`AGY_ADC_AUTH=true`) or `GEMINI_API_KEY` with `"modelProvider": "gemini"` in `~/.gemini/antigravity-cli/settings.json`.
