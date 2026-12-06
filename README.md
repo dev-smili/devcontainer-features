@@ -66,6 +66,19 @@ To disable persistence for a specific project while still installing the CLI and
 }
 ```
 
+To opt out of the contributed VS Code extension(s) in a project's `devcontainer.json`, prefix the extension ID with `-`:
+
+```jsonc
+"customizations": {
+  "vscode": {
+    "extensions": [
+      "-anthropic.claude-code",
+      "-Google.google-antigravity"
+    ]
+  }
+}
+```
+
 ## Testing
 
 Open the repo in its devcontainer (which preinstalls `@devcontainers/cli` and `docker-in-docker`), or install `@devcontainers/cli` locally (`npm install -g @devcontainers/cli`) alongside Docker, then run:
