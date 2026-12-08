@@ -1,0 +1,24 @@
+{
+    "default_persistence": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "github-cli": {}
+        }
+    },
+    "no_persistence": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "github-cli": {
+                "persist": false
+            }
+        }
+    },
+    "pinned_version": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "github-cli": {
+                "version": "2.106.1"
+            }
+        }
+    }
+}
