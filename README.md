@@ -1,13 +1,14 @@
 # Dev Container Features
 
-Personal collection of [Dev Container Features](https://containers.dev/implementors/features/) published to GitHub Container Registry (`ghcr.io/dev-smili/devcontainer-features`), designed to preload AI coding CLIs, their VS Code extensions, and optional cross-container login persistence.
+Personal collection of [Dev Container Features](https://containers.dev/implementors/features/) published to GitHub Container Registry (`ghcr.io/dev-smili/devcontainer-features`), designed to preload AI coding and GitHub CLIs, their VS Code extensions, and optional per-devcontainer login persistence across rebuilds.
 
 ## Features
 
 | Feature | ID | CLI Installed | VS Code Extension | Persistence Volume |
 | --- | --- | --- | --- | --- |
-| [Claude Code CLI](./src/claude-code-cli) | `claude-code-cli` | `claude` (`/usr/local/bin/claude`) | `anthropic.claude-code` | `claude-code-cli-config` → `/dc/claude` |
-| [Antigravity CLI](./src/antigravity-cli) | `antigravity-cli` | `agy` (`/usr/local/bin/agy`) | `Google.google-antigravity` | `antigravity-cli-config` → `/dc/gemini` |
+| [Claude Code CLI](./src/claude-code-cli) | `claude-code-cli` | `claude` (`/usr/local/bin/claude`) | `anthropic.claude-code` | `claude-code-cli-config-${devcontainerId}` → `/dc/claude` |
+| [Antigravity CLI](./src/antigravity-cli) | `antigravity-cli` | `agy` (`/usr/local/bin/agy`) | `Google.google-antigravity` | `antigravity-cli-config-${devcontainerId}` → `/dc/gemini` |
+| [GitHub CLI](./src/github-cli) | `github-cli` | `gh` (`/usr/local/bin/gh`) | — | `github-cli-config-${devcontainerId}` → `/dc/gh` |
 
 ## Usage
 
@@ -18,23 +19,27 @@ Personal collection of [Dev Container Features](https://containers.dev/implement
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
     "ghcr.io/dev-smili/devcontainer-features/claude-code-cli:1": {},
-    "ghcr.io/dev-smili/devcontainer-features/antigravity-cli:1": {}
+    "ghcr.io/dev-smili/devcontainer-features/antigravity-cli:1": {},
+    "ghcr.io/dev-smili/devcontainer-features/github-cli:1": {}
   }
 }
 ```
 
 ### Preload in every new Dev Container (VS Code User Settings)
 
-To automatically include both features in every devcontainer you create or open in VS Code, add them to your VS Code User `settings.json` under `dev.containers.defaultFeatures`:
+To automatically include these features in every devcontainer you create or open in VS Code, add them to your VS Code User `settings.json` under `dev.containers.defaultFeatures`:
 
 ```jsonc
 {
   "dev.containers.defaultFeatures": {
     "ghcr.io/dev-smili/devcontainer-features/claude-code-cli:1": {},
-    "ghcr.io/dev-smili/devcontainer-features/antigravity-cli:1": {}
+    "ghcr.io/dev-smili/devcontainer-features/antigravity-cli:1": {},
+    "ghcr.io/dev-smili/devcontainer-features/github-cli:1": {}
   }
 }
 ```
+
+Each feature scopes its persistence volume with `${devcontainerId}` so authentication survives rebuilds of the same devcontainer while keeping different projects isolated (allowing separate accounts per project).
 
 ### Options
 
@@ -43,15 +48,22 @@ To automatically include both features in every devcontainer you create or open 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
 | `version` | `string` | `"stable"` | Release channel (`"stable"`, `"latest"`) or a specific version (e.g., `"2.1.58"`). |
-| `persist` | `boolean` | `true` | Persist `~/.claude` and `~/.claude.json` via the shared `claude-code-cli-config` Docker named volume. |
+| `persist` | `boolean` | `true` | Persist `~/.claude` and `~/.claude.json` across rebuilds via the per-devcontainer `claude-code-cli-config-${devcontainerId}` Docker named volume. |
 | `bypassShortcut` | `string` | `""` | Optional shortcut command name in `/usr/local/bin` running `claude --dangerously-skip-permissions` (e.g., `"cc"`). |
 
 #### `antigravity-cli`
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `persist` | `boolean` | `true` | Persist `~/.gemini` via the shared `antigravity-cli-config` Docker named volume. |
+| `persist` | `boolean` | `true` | Persist `~/.gemini` across rebuilds via the per-devcontainer `antigravity-cli-config-${devcontainerId}` Docker named volume. |
 | `bypassShortcut` | `string` | `""` | Optional shortcut command name in `/usr/local/bin` running `agy --dangerously-skip-permissions` (e.g., `"gem"`). |
+
+#### `github-cli`
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `version` | `string` | `"latest"` | GitHub CLI version (`"latest"`) or a specific version (e.g., `"2.106.1"`). |
+| `persist` | `boolean` | `true` | Persist `~/.config/gh` across rebuilds via the per-devcontainer `github-cli-config-${devcontainerId}` Docker named volume. |
 
 To disable persistence for a specific project while still installing the CLI and VS Code extension:
 
@@ -61,6 +73,9 @@ To disable persistence for a specific project while still installing the CLI and
     "persist": false
   },
   "ghcr.io/dev-smili/devcontainer-features/antigravity-cli:1": {
+    "persist": false
+  },
+  "ghcr.io/dev-smili/devcontainer-features/github-cli:1": {
     "persist": false
   }
 }
@@ -88,25 +103,27 @@ Open the repo in its devcontainer (which preinstalls `@devcontainers/cli` and `d
 devcontainer features test .
 
 # Test a single feature (autogenerated + scenarios)
-devcontainer features test -f claude-code-cli .
-devcontainer features test -f antigravity-cli .
+devcontainer features test -p . -f claude-code-cli
+devcontainer features test -p . -f antigravity-cli
+devcontainer features test -p . -f github-cli
 
 # Run only custom scenarios from test/<feature>/scenarios.json
-devcontainer features test -f claude-code-cli --skip-autogenerated --skip-duplicated .
-devcontainer features test -f antigravity-cli --skip-autogenerated --skip-duplicated .
+devcontainer features test -p . -f claude-code-cli --skip-autogenerated --skip-duplicated
+devcontainer features test -p . -f antigravity-cli --skip-autogenerated --skip-duplicated
+devcontainer features test -p . -f github-cli --skip-autogenerated --skip-duplicated
 
 # Run only the combined global scenario from test/_global/scenarios.json
-devcontainer features test --global-scenarios-only .
+devcontainer features test -p . --global-scenarios-only
 
 # Test autogenerated defaults against a specific base image
 devcontainer features test --skip-scenarios -f claude-code-cli -i mcr.microsoft.com/devcontainers/base:ubuntu .
 ```
 
-GitHub Actions runs this test matrix automatically on pushes to `main` and pull requests via [.github/workflows/test.yaml](./.github/workflows/test.yaml).
+GitHub Actions runs this test matrix automatically on pushes to `main` and pull requests via [.github/workflows/ci.yaml](./.github/workflows/ci.yaml).
 
 ## Publishing to GitHub Container Registry
 
 1. Push this repository to `github.com/dev-smili/devcontainer-features`.
 2. In your GitHub repo settings (`Settings > Actions > General > Workflow permissions`), enable **Read and write permissions** and **Allow GitHub Actions to create and approve pull requests**.
 3. Push to `main` (modifying `src/**`) or manually run the **Release Dev Container Features & Generate Docs** workflow in GitHub Actions.
-4. Make the published packages (`devcontainer-features/claude-code-cli` and `devcontainer-features/antigravity-cli`) **public** in GitHub Packages if you want to pull them without `ghcr.io` auth.
+4. Make the published packages (`devcontainer-features/claude-code-cli`, `devcontainer-features/antigravity-cli`, and `devcontainer-features/github-cli`) **public** in GitHub Packages if you want to pull them without `ghcr.io` auth.

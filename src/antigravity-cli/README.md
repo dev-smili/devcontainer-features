@@ -1,7 +1,7 @@
 
 # Antigravity CLI (antigravity-cli)
 
-Installs Google Antigravity CLI (agy), the Google Antigravity VS Code extension, and optionally persists login and configuration across devcontainers.
+Installs Google Antigravity CLI (agy), the Google Antigravity VS Code extension, and optionally persists login and configuration across rebuilds of the same devcontainer.
 
 ## Example Usage
 
@@ -15,7 +15,7 @@ Installs Google Antigravity CLI (agy), the Google Antigravity VS Code extension,
 
 | Options Id | Description | Type | Default Value |
 |-----|-----|-----|-----|
-| persist | Persist Antigravity CLI authentication, settings, and history across devcontainers via a shared Docker named volume. | boolean | true |
+| persist | Persist Antigravity CLI authentication, settings, and history across rebuilds of the same devcontainer via a per-devcontainer Docker named volume. | boolean | true |
 | bypassShortcut | Optional shortcut command name to install in /usr/local/bin that runs agy with --dangerously-skip-permissions (e.g., 'gem'). Leave empty to disable. | string | - |
 
 ## Customizations
@@ -30,8 +30,8 @@ Installs Google Antigravity CLI (agy), the Google Antigravity VS Code extension,
 - **Bypass Shortcut (`bypassShortcut`, default `""`)**: Optional wrapper script in `/usr/local/bin/<bypassShortcut>` (e.g., `gem`) that runs `agy --dangerously-skip-permissions`. Disabled by default.
 - **VS Code Extension**: `Google.google-antigravity` (to opt out in a project's `devcontainer.json`, add `"-Google.google-antigravity"` to `customizations.vscode.extensions`)
 - **Persistence (`persist`, default `true`)**:
-  - Mounts the shared Docker named volume `antigravity-cli-config` at `/dc/gemini`.
-  - Symlinks `~/.gemini` to `/dc/gemini` during container creation so Antigravity CLI settings, history, and file-based tokens persist across new devcontainers and rebuilds.
+  - Mounts the per-devcontainer Docker named volume `antigravity-cli-config-${devcontainerId}` at `/dc/gemini`.
+  - Symlinks `~/.gemini` to `/dc/gemini` during container creation so Antigravity CLI settings, history, and file-based tokens persist across rebuilds of the same devcontainer while keeping distinct projects isolated.
   - Set `"persist": false` to keep `~/.gemini` ephemeral inside the container.
   - **Note on headless Linux containers**: You can also authenticate headlessly via Application Default Credentials (`AGY_ADC_AUTH=true`) or `GEMINI_API_KEY` with `"modelProvider": "gemini"` in `~/.gemini/antigravity-cli/settings.json`.
 
