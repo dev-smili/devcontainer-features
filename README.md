@@ -4,7 +4,7 @@ Personal collection of [Dev Container Features](https://containers.dev/implement
 
 ## Features
 
-| Feature | ID | CLI Installed | VS Code Extension | Persistence Path (in `smili-config-${devcontainerId}` → `/dc`) |
+| Feature | ID | CLI Installed | VS Code Extension | Persistence Path (in `config-${devcontainerId}` → `/dc`) |
 | --- | --- | --- | --- | --- |
 | [Claude Code CLI](./src/claude-code-cli) | `claude-code-cli` | `claude` (`/usr/local/bin/claude`) | `anthropic.claude-code` | `/dc/claude` |
 | [Antigravity CLI](./src/antigravity-cli) | `antigravity-cli` | `agy` (`/usr/local/bin/agy`) | `Google.google-antigravity` | `/dc/gemini` |
@@ -39,7 +39,7 @@ To automatically include these features in every devcontainer you create or open
 }
 ```
 
-Each feature shares a single unified volume per devcontainer (`smili-config-${devcontainerId}` mounted at `/dc`), so all CLI auth survives rebuilds of the same devcontainer while keeping different projects isolated (allowing separate accounts per project).
+Each feature shares a single unified volume per devcontainer (`config-${devcontainerId}` mounted at `/dc`), so all CLI auth survives rebuilds of the same devcontainer while keeping different projects isolated (allowing separate accounts per project).
 
 ### Options
 
@@ -48,14 +48,14 @@ Each feature shares a single unified volume per devcontainer (`smili-config-${de
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
 | `version` | `string` | `"stable"` | Release channel (`"stable"`, `"latest"`) or a specific version (e.g., `"2.1.58"`). |
-| `persist` | `boolean` | `true` | Persist `~/.claude` and `~/.claude.json` across rebuilds via `/dc/claude` in the unified `smili-config-${devcontainerId}` Docker named volume. |
+| `persist` | `boolean` | `true` | Persist `~/.claude` and `~/.claude.json` across rebuilds via `/dc/claude` in the unified `config-${devcontainerId}` Docker named volume. |
 | `bypassShortcut` | `string` | `""` | Optional shortcut command name in `/usr/local/bin` running `claude --dangerously-skip-permissions` (e.g., `"cc"`). |
 
 #### `antigravity-cli`
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `persist` | `boolean` | `true` | Persist `~/.gemini` across rebuilds via `/dc/gemini` in the unified `smili-config-${devcontainerId}` Docker named volume. |
+| `persist` | `boolean` | `true` | Persist `~/.gemini` across rebuilds via `/dc/gemini` in the unified `config-${devcontainerId}` Docker named volume. |
 | `bypassShortcut` | `string` | `""` | Optional shortcut command name in `/usr/local/bin` running `agy --dangerously-skip-permissions` (e.g., `"gem"`). |
 
 #### `github-cli`
@@ -63,7 +63,7 @@ Each feature shares a single unified volume per devcontainer (`smili-config-${de
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
 | `version` | `string` | `"latest"` | GitHub CLI version (`"latest"`) or a specific version (e.g., `"2.106.1"`). |
-| `persist` | `boolean` | `true` | Persist `~/.config/gh` across rebuilds via `/dc/gh` in the unified `smili-config-${devcontainerId}` Docker named volume. |
+| `persist` | `boolean` | `true` | Persist `~/.config/gh` across rebuilds via `/dc/gh` in the unified `config-${devcontainerId}` Docker named volume. |
 
 To disable persistence for a specific project while still installing the CLI and VS Code extension:
 
