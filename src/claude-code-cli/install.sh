@@ -3,7 +3,8 @@ set -eu
 
 FEATURE_ID="claude-code-cli"
 SHARE_DIR="/usr/local/share/${FEATURE_ID}"
-PERSIST_DIR="/dc/claude"
+PERSIST_ROOT="/dc"
+PERSIST_DIR="${PERSIST_ROOT}/claude"
 INSTALL_DIR="/usr/local/bin"
 INSTALL_BIN="${INSTALL_DIR}/claude"
 CLAUDE_INSTALLER_URL="https://claude.ai/install.sh"
@@ -132,8 +133,9 @@ if [ "$PERSIST" = "true" ]; then
     fi
     GROUP="$(id -gn "$OWNER" 2>/dev/null || echo "$OWNER")"
 
-    # Pre-creating the mount target with the remote user's ownership lets Docker
-    # initialize a fresh named volume with matching permissions on first mount.
+    # Pre-creating the mount root and subdirectory with the remote user's ownership
+    # lets Docker initialize a fresh named volume with matching permissions on first mount.
+    install -d -m 0700 -o "$OWNER" -g "$GROUP" "$PERSIST_ROOT"
     install -d -m 0700 -o "$OWNER" -g "$GROUP" "$PERSIST_DIR"
 
     mkdir -p /etc/profile.d

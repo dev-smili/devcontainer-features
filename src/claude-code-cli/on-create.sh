@@ -2,7 +2,8 @@
 set -eu
 
 SHARE_DIR="/usr/local/share/claude-code-cli"
-PERSIST_DIR="/dc/claude"
+PERSIST_ROOT="/dc"
+PERSIST_DIR="${PERSIST_ROOT}/claude"
 CONFIG_FILE="${SHARE_DIR}/config.env"
 
 if [ -f "$CONFIG_FILE" ]; then
@@ -27,6 +28,18 @@ run_privileged() {
 
 uid="$(id -u)"
 gid="$(id -g)"
+
+if [ ! -d "$PERSIST_ROOT" ]; then
+    run_privileged install -d -m 0700 "$PERSIST_ROOT" || true
+fi
+
+if [ "$uid" -ne 0 ]; then
+    root_uid="$(stat -c '%u' "$PERSIST_ROOT" 2>/dev/null || echo "")"
+    if [ "$root_uid" != "$uid" ]; then
+        run_privileged chown "${uid}:${gid}" "$PERSIST_ROOT" \
+            || echo "WARN: could not chown ${PERSIST_ROOT} to ${uid}:${gid}" >&2
+    fi
+fi
 
 if [ ! -d "$PERSIST_DIR" ]; then
     run_privileged install -d -m 0700 "$PERSIST_DIR" || true
