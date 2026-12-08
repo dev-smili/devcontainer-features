@@ -1,6 +1,6 @@
 {
   "id": "github-cli",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "name": "GitHub CLI",
   "description": "Installs GitHub CLI (gh) and optionally persists login and configuration across rebuilds of the same devcontainer.",
   "documentationURL": "https://github.com/dev-smili/devcontainer-features/tree/main/src/github-cli",
@@ -23,12 +23,12 @@
     "persist": {
       "type": "boolean",
       "default": true,
-      "description": "Persist GitHub CLI authentication and configuration across rebuilds of the same devcontainer via the shared smili-config-${devcontainerId} Docker named volume."
+      "description": "Persist GitHub CLI authentication and configuration across rebuilds of the same devcontainer via the shared config-${devcontainerId} Docker named volume."
     }
   },
   "mounts": [
     {
-      "source": "smili-config-${devcontainerId}",
+      "source": "config-${devcontainerId}",
       "target": "/dc",
       "type": "volume"
     }

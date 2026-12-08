@@ -1,6 +1,6 @@
 {
   "id": "claude-code-cli",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "name": "Claude Code CLI",
   "description": "Installs Claude Code CLI (claude), the Anthropic VS Code extension, and optionally persists login and configuration across rebuilds of the same devcontainer.",
   "documentationURL": "https://github.com/dev-smili/devcontainer-features/tree/main/src/claude-code-cli",
@@ -25,7 +25,7 @@
     "persist": {
       "type": "boolean",
       "default": true,
-      "description": "Persist Claude Code authentication, settings, and history across rebuilds of the same devcontainer via the shared smili-config-${devcontainerId} Docker named volume."
+      "description": "Persist Claude Code authentication, settings, and history across rebuilds of the same devcontainer via the shared config-${devcontainerId} Docker named volume."
     },
     "bypassShortcut": {
       "type": "string",
@@ -38,7 +38,7 @@
   },
   "mounts": [
     {
-      "source": "smili-config-${devcontainerId}",
+      "source": "config-${devcontainerId}",
       "target": "/dc",
       "type": "volume"
     }
