@@ -1,5 +1,5 @@
 
-# Codex CLI (codex-cli)
+# Codex with Persistence (codex-cli)
 
 Installs OpenAI Codex CLI (codex), the OpenAI ChatGPT / Codex VS Code extension, and optionally persists login and configuration across rebuilds of the same devcontainer.
 
