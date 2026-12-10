@@ -1,7 +1,7 @@
 {
   "id": "claude-code-cli",
   "version": "1.0.0",
-  "name": "Claude Code CLI",
+  "name": "Claude Code with Persistence",
   "description": "Installs Claude Code CLI (claude), the Anthropic VS Code extension, and optionally persists login and configuration across rebuilds of the same devcontainer.",
   "documentationURL": "https://github.com/dev-smili/devcontainer-features/tree/main/src/claude-code-cli",
   "licenseURL": "https://github.com/dev-smili/devcontainer-features/blob/main/LICENSE",

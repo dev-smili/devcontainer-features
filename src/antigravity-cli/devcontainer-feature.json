@@ -1,7 +1,7 @@
 {
   "id": "antigravity-cli",
   "version": "1.0.0",
-  "name": "Antigravity CLI",
+  "name": "Antigravity with Persistence",
   "description": "Installs Google Antigravity CLI (agy), the Google Antigravity VS Code extension, and optionally persists login and configuration across rebuilds of the same devcontainer.",
   "documentationURL": "https://github.com/dev-smili/devcontainer-features/tree/main/src/antigravity-cli",
   "licenseURL": "https://github.com/dev-smili/devcontainer-features/blob/main/LICENSE",

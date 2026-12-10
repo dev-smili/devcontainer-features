@@ -1,7 +1,7 @@
 {
   "id": "codex-cli",
   "version": "1.0.0",
-  "name": "Codex CLI",
+  "name": "Codex with Persistence",
   "description": "Installs OpenAI Codex CLI (codex), the OpenAI ChatGPT / Codex VS Code extension, and optionally persists login and configuration across rebuilds of the same devcontainer.",
   "documentationURL": "https://github.com/dev-smili/devcontainer-features/tree/main/src/codex-cli",
   "licenseURL": "https://github.com/dev-smili/devcontainer-features/blob/main/LICENSE",
