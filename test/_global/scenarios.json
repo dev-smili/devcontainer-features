@@ -4,7 +4,10 @@
         "features": {
             "claude-code-cli": {},
             "antigravity-cli": {},
-            "github-cli": {}
+            "github-cli": {},
+            "mise": {
+                "persist": true
+            }
         }
     }
 }

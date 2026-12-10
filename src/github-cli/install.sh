@@ -5,6 +5,8 @@ FEATURE_ID="github-cli"
 SHARE_DIR="/usr/local/share/${FEATURE_ID}"
 PERSIST_ROOT="/dc"
 PERSIST_DIR="${PERSIST_ROOT}/gh"
+GIT_PERSIST_DIR="${PERSIST_ROOT}/git"
+GIT_PERSIST_CONFIG="${GIT_PERSIST_DIR}/gitconfig"
 INSTALL_DIR="/usr/local/bin"
 INSTALL_BIN="${INSTALL_DIR}/gh"
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
@@ -196,21 +198,25 @@ if [ "$PERSIST" = "true" ]; then
     fi
     GROUP="$(id -gn "$OWNER" 2>/dev/null || echo "$OWNER")"
 
-    # Pre-creating the mount root and subdirectory with the remote user's ownership
+    # Pre-creating the mount root and subdirectories with the remote user's ownership
     # lets Docker initialize a fresh named volume with matching permissions on first mount.
     install -d -m 0700 -o "$OWNER" -g "$GROUP" "$PERSIST_ROOT"
     install -d -m 0700 -o "$OWNER" -g "$GROUP" "$PERSIST_DIR"
+    install -d -m 0700 -o "$OWNER" -g "$GROUP" "$GIT_PERSIST_DIR"
 
     mkdir -p /etc/profile.d
     cat > /etc/profile.d/00-github-cli.sh <<EOF
 export GH_CONFIG_DIR="${PERSIST_DIR}"
+export GIT_CONFIG_GLOBAL="${GIT_PERSIST_CONFIG}"
 EOF
     chmod 0644 /etc/profile.d/00-github-cli.sh
 
-    ENV_LINE="export GH_CONFIG_DIR=\"${PERSIST_DIR}\""
-    append_line_if_missing /etc/bash.bashrc "$ENV_LINE"
-    append_line_if_missing /etc/zsh/zshenv "$ENV_LINE"
-    append_line_if_missing /etc/zshenv "$ENV_LINE"
+    GH_ENV_LINE="export GH_CONFIG_DIR=\"${PERSIST_DIR}\""
+    GIT_ENV_LINE="export GIT_CONFIG_GLOBAL=\"${GIT_PERSIST_CONFIG}\""
+    for rc_file in /etc/bash.bashrc /etc/zsh/zshenv /etc/zshenv; do
+        append_line_if_missing "$rc_file" "$GH_ENV_LINE"
+        append_line_if_missing "$rc_file" "$GIT_ENV_LINE"
+    done
 fi
 
 echo "Installed GitHub CLI: $("$INSTALL_BIN" --version | head -n 1)"

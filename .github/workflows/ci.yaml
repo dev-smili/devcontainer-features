@@ -20,6 +20,7 @@ jobs:
           - claude-code-cli
           - antigravity-cli
           - github-cli
+          - mise
         baseImage:
           - mcr.microsoft.com/devcontainers/base:ubuntu
           - mcr.microsoft.com/devcontainers/base:debian
@@ -45,6 +46,7 @@ jobs:
           - claude-code-cli
           - antigravity-cli
           - github-cli
+          - mise
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
