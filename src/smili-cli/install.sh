@@ -1,0 +1,167 @@
+#!/bin/sh
+set -eu
+
+FEATURE_ID="smili-cli"
+INSTALL_DIR="/usr/local/bin"
+INSTALL_BIN="${INSTALL_DIR}/smili"
+
+VERSION="${VERSION:-latest}"
+
+if [ "$(id -u)" -ne 0 ]; then
+    echo "ERROR: ${FEATURE_ID} install.sh must run as root." >&2
+    exit 1
+fi
+
+install_packages() {
+    if command -v apt-get >/dev/null 2>&1; then
+        export DEBIAN_FRONTEND=noninteractive
+        apt-get update -y
+        apt-get install -y --no-install-recommends "$@"
+        rm -rf /var/lib/apt/lists/*
+    elif command -v apk >/dev/null 2>&1; then
+        apk add --no-cache "$@"
+    elif command -v dnf >/dev/null 2>&1; then
+        dnf install -y "$@"
+    elif command -v yum >/dev/null 2>&1; then
+        yum install -y "$@"
+    else
+        echo "ERROR: Unsupported package manager. Missing packages: $*" >&2
+        exit 1
+    fi
+}
+
+ensure_dependencies() {
+    pkgs=""
+    if ! command -v curl >/dev/null 2>&1 && ! command -v wget >/dev/null 2>&1; then
+        pkgs="$pkgs curl"
+    fi
+    if ! command -v tar >/dev/null 2>&1; then
+        pkgs="$pkgs tar"
+    fi
+    if ! command -v gzip >/dev/null 2>&1; then
+        pkgs="$pkgs gzip"
+    fi
+    if ! command -v sha256sum >/dev/null 2>&1 && ! command -v shasum >/dev/null 2>&1; then
+        pkgs="$pkgs coreutils"
+    fi
+    if [ ! -d /etc/ssl/certs ] && [ ! -f /etc/ssl/cert.pem ]; then
+        pkgs="$pkgs ca-certificates"
+    fi
+    if [ -n "$pkgs" ]; then
+        # shellcheck disable=SC2086
+        install_packages $pkgs
+    fi
+}
+
+download_file() {
+    url="$1"
+    dest="$2"
+    if command -v curl >/dev/null 2>&1; then
+        curl -fsSL "$url" -o "$dest"
+    else
+        wget -q -O "$dest" "$url"
+    fi
+}
+
+resolve_latest_version() {
+    tag=""
+    if command -v curl >/dev/null 2>&1; then
+        effective_url="$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/dev-smili/cli/releases/latest 2>/dev/null || true)"
+        case "$effective_url" in
+            */releases/tag/*)
+                tag="${effective_url##*/}"
+                ;;
+        esac
+    fi
+    if [ -z "$tag" ]; then
+        api_json=""
+        if command -v curl >/dev/null 2>&1; then
+            api_json="$(curl -fsSL https://api.github.com/repos/dev-smili/cli/releases/latest)"
+        else
+            api_json="$(wget -q -O - https://api.github.com/repos/dev-smili/cli/releases/latest)"
+        fi
+        tag="$(printf '%s' "$api_json" | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
+    fi
+    tag="${tag#v}"
+    if [ -z "$tag" ]; then
+        echo "ERROR: Failed to resolve latest Smili CLI version." >&2
+        exit 1
+    fi
+    printf '%s' "$tag"
+}
+
+detect_arch() {
+    case "$(uname -m)" in
+        x86_64|amd64)
+            printf 'amd64'
+            ;;
+        aarch64|arm64)
+            printf 'arm64'
+            ;;
+        *)
+            echo "ERROR: Unsupported architecture '$(uname -m)'." >&2
+            exit 1
+            ;;
+    esac
+}
+
+verify_sha256() {
+    expected="$1"
+    file="$2"
+    if command -v sha256sum >/dev/null 2>&1; then
+        actual="$(sha256sum "$file" | awk '{print $1}')"
+    else
+        actual="$(shasum -a 256 "$file" | awk '{print $1}')"
+    fi
+    if [ "$expected" != "$actual" ]; then
+        echo "ERROR: SHA256 checksum mismatch for ${file} (expected ${expected}, got ${actual})." >&2
+        exit 1
+    fi
+}
+
+echo "Activating feature '${FEATURE_ID}' (version=${VERSION})"
+
+ensure_dependencies
+
+if [ "$VERSION" = "latest" ]; then
+    VERSION="$(resolve_latest_version)"
+else
+    VERSION="${VERSION#v}"
+fi
+
+case "$VERSION" in
+    ""|*[!A-Za-z0-9._-]*)
+        echo "ERROR: Invalid Smili CLI version '${VERSION}'." >&2
+        exit 1
+        ;;
+esac
+
+ARCH="$(detect_arch)"
+TARBALL="smili_${VERSION}_linux_${ARCH}.tar.gz"
+CHECKSUMS="checksums.txt"
+BASE_URL="https://github.com/dev-smili/cli/releases/download/v${VERSION}"
+
+TMP_DIR="$(mktemp -d)"
+trap 'rm -rf "$TMP_DIR"' EXIT
+
+download_file "${BASE_URL}/${TARBALL}" "${TMP_DIR}/${TARBALL}"
+download_file "${BASE_URL}/${CHECKSUMS}" "${TMP_DIR}/${CHECKSUMS}"
+
+EXPECTED_SHA="$(awk -v file="$TARBALL" '{ f=$2; sub(/^\*/, "", f); sub(/^\.\//, "", f); if (f == file) { print $1; exit } }' "${TMP_DIR}/${CHECKSUMS}")"
+if [ -z "$EXPECTED_SHA" ]; then
+    echo "ERROR: Could not find checksum for ${TARBALL} in ${CHECKSUMS}." >&2
+    exit 1
+fi
+verify_sha256 "$EXPECTED_SHA" "${TMP_DIR}/${TARBALL}"
+
+tar -xzf "${TMP_DIR}/${TARBALL}" -C "${TMP_DIR}"
+SOURCE_BIN="${TMP_DIR}/smili"
+if [ ! -e "$SOURCE_BIN" ]; then
+    echo "ERROR: Smili CLI archive did not contain ${SOURCE_BIN}." >&2
+    exit 1
+fi
+
+install -d -m 0755 "$INSTALL_DIR"
+install -m 0755 "$SOURCE_BIN" "$INSTALL_BIN"
+
+echo "Installed Smili CLI: $("$INSTALL_BIN" --version | head -n 1)"

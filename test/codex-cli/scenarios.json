@@ -1,0 +1,32 @@
+{
+    "default_persistence": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "codex-cli": {}
+        }
+    },
+    "no_persistence": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "codex-cli": {
+                "persist": false
+            }
+        }
+    },
+    "bypass_shortcut": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "codex-cli": {
+                "bypassShortcut": "cx"
+            }
+        }
+    },
+    "pinned_version": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "codex-cli": {
+                "version": "0.175.0"
+            }
+        }
+    }
+}
