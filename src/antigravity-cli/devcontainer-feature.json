@@ -26,6 +26,16 @@
       ],
       "default": "",
       "description": "Optional shortcut command name to install in /usr/local/bin that runs agy with --dangerously-skip-permissions (e.g., 'gem'). Leave empty to disable."
+    },
+    "permissionPreset": {
+      "type": "string",
+      "proposals": [
+        "request-review",
+        "auto",
+        "turbo"
+      ],
+      "default": "",
+      "description": "Optional initial Antigravity permission preset to seed on first container creation ('request-review', 'auto', or 'turbo'). Seeds ~/.gemini/config/config.json and ~/.gemini/antigravity-cli/settings.json only when those files do not already exist. Leave empty to use Antigravity's built-in defaults."
     }
   },
   "mounts": [

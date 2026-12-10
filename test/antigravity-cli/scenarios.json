@@ -20,5 +20,22 @@
                 "bypassShortcut": "gem"
             }
         }
+    },
+    "permission_preset_turbo": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "antigravity-cli": {
+                "permissionPreset": "turbo"
+            }
+        }
+    },
+    "permission_preset_no_persistence": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "antigravity-cli": {
+                "persist": false,
+                "permissionPreset": "auto"
+            }
+        }
     }
 }
