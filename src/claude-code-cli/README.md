@@ -1,5 +1,5 @@
 
-# Claude Code CLI (claude-code-cli)
+# Claude Code with Persistence (claude-code-cli)
 
 Installs Claude Code CLI (claude), the Anthropic VS Code extension, and optionally persists login and configuration across rebuilds of the same devcontainer.
 

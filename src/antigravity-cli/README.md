@@ -1,5 +1,5 @@
 
-# Antigravity CLI (antigravity-cli)
+# Antigravity with Persistence (antigravity-cli)
 
 Installs Google Antigravity CLI (agy), the Google Antigravity VS Code extension, and optionally persists login and configuration across rebuilds of the same devcontainer.
 
