@@ -1,3 +1,14 @@
-# Ignore editor/OS artifacts
+# Local
+**.local.*
+**/.temp/
+
+# macOS system files
+_MACOSX/
 .DS_Store
+.DS_Store?
+.Spotlight-V100
+.Trashes
+
+# Windows system files
+ehthumbs.db
 Thumbs.db
