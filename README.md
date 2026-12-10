@@ -1,6 +1,6 @@
 # Dev Container Features
 
-Personal collection of [Dev Container Features](https://containers.dev/implementors/features/) published to GitHub Container Registry (`ghcr.io/dev-smili/devcontainer-features`), designed to preload AI coding, GitHub, Smili, and runtime manager (`mise`) CLIs, their VS Code extensions, and optional per-devcontainer config/auth persistence across rebuilds.
+A collection of [Dev Container Features](https://containers.dev/implementors/features/) published to GitHub Container Registry (`ghcr.io/dev-smili/devcontainer-features`), designed to preload AI coding, GitHub, Smili, and runtime manager (`mise`) CLIs, their VS Code extensions, and optional per-devcontainer config/auth persistence across rebuilds.
 
 ## Features
 
@@ -161,9 +161,10 @@ devcontainer features test --skip-scenarios -f claude-code-cli -i mcr.microsoft.
 
 GitHub Actions runs this test matrix automatically on pushes to `main` and pull requests via [.github/workflows/ci.yaml](./.github/workflows/ci.yaml).
 
-## Publishing to GitHub Container Registry
+## Publishing
 
-1. Push this repository to `github.com/dev-smili/devcontainer-features`.
-2. In your GitHub repo settings (`Settings > Actions > General > Workflow permissions`), enable **Read and write permissions** and **Allow GitHub Actions to create and approve pull requests**.
-3. Push to `main` (modifying `src/**`) or manually run the **Release Dev Container Features & Generate Docs** workflow in GitHub Actions.
-4. Make the published packages (`devcontainer-features/claude-code-cli`, `devcontainer-features/antigravity-cli`, `devcontainer-features/codex-cli`, `devcontainer-features/github-cli`, `devcontainer-features/smili-cli`, and `devcontainer-features/mise`) **public** in GitHub Packages if you want to pull them without `ghcr.io` auth.
+Changes merged to `main` that modify `src/**` (or manual runs of the **Release Dev Container Features & Generate Docs** workflow via [.github/workflows/release.yaml](./.github/workflows/release.yaml)) automatically publish the features to `ghcr.io/dev-smili/devcontainer-features` and open a pull request for any updated feature READMEs.
+
+## Contributing
+
+Contributions are welcome! Feel free to open an issue or submit a pull request for new features, improvements, or bug fixes. Please run `devcontainer features test` locally (matching [.github/workflows/ci.yaml](./.github/workflows/ci.yaml)) and include tests for any changes.
