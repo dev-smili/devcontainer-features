@@ -1,5 +1,5 @@
 
-# GitHub CLI (github-cli)
+# GitHub CLI with Persistence (github-cli)
 
 Installs GitHub CLI (gh) and optionally persists GitHub CLI login/config and global Git configuration across rebuilds of the same devcontainer.
 
