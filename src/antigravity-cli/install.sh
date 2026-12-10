@@ -12,6 +12,7 @@ SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 
 PERSIST="${PERSIST:-true}"
 BYPASSSHORTCUT="${BYPASSSHORTCUT:-}"
+PERMISSIONPRESET="${PERMISSIONPRESET:-}"
 
 if [ "$(id -u)" -ne 0 ]; then
     echo "ERROR: ${FEATURE_ID} install.sh must run as root." >&2
@@ -69,7 +70,7 @@ download_file() {
     fi
 }
 
-echo "Activating feature '${FEATURE_ID}' (persist=${PERSIST}, bypassShortcut=${BYPASSSHORTCUT})"
+echo "Activating feature '${FEATURE_ID}' (persist=${PERSIST}, bypassShortcut=${BYPASSSHORTCUT}, permissionPreset=${PERMISSIONPRESET})"
 
 if [ -n "$BYPASSSHORTCUT" ]; then
     case "$BYPASSSHORTCUT" in
@@ -79,6 +80,15 @@ if [ -n "$BYPASSSHORTCUT" ]; then
             ;;
     esac
 fi
+
+case "$PERMISSIONPRESET" in
+    ""|request-review|auto|turbo)
+        ;;
+    *)
+        echo "ERROR: Invalid permissionPreset '${PERMISSIONPRESET}'. Must be one of: '', 'request-review', 'auto', 'turbo'." >&2
+        exit 1
+        ;;
+esac
 
 ensure_dependencies
 
@@ -111,6 +121,7 @@ fi
 mkdir -p "$SHARE_DIR"
 cat > "${SHARE_DIR}/config.env" <<EOF
 PERSIST=${PERSIST}
+PERMISSION_PRESET=${PERMISSIONPRESET}
 EOF
 install -m 0755 "${SCRIPT_DIR}/on-create.sh" "${SHARE_DIR}/on-create.sh"
 

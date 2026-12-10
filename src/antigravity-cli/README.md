@@ -17,6 +17,7 @@ Installs Google Antigravity CLI (agy), the Google Antigravity VS Code extension,
 |-----|-----|-----|-----|
 | persist | Persist Antigravity CLI authentication, settings, and history across rebuilds of the same devcontainer via the shared config-${devcontainerId} Docker named volume. | boolean | true |
 | bypassShortcut | Optional shortcut command name to install in /usr/local/bin that runs agy with --dangerously-skip-permissions (e.g., 'gem'). Leave empty to disable. | string | - |
+| permissionPreset | Optional initial Antigravity permission preset to seed on first container creation ('request-review', 'auto', or 'turbo'). Seeds ~/.gemini/config/config.json and ~/.gemini/antigravity-cli/settings.json only when those files do not already exist. Leave empty to use Antigravity's built-in defaults. | string | - |
 
 ## Customizations
 
@@ -28,6 +29,7 @@ Installs Google Antigravity CLI (agy), the Google Antigravity VS Code extension,
 
 - **CLI**: Native `agy` (Google Antigravity CLI) binary at `/usr/local/bin/agy` via `https://antigravity.google/cli/install.sh`.
 - **Bypass Shortcut (`bypassShortcut`, default `""`)**: Optional wrapper script in `/usr/local/bin/<bypassShortcut>` (e.g., `gem`) that runs `agy --dangerously-skip-permissions`. Disabled by default.
+- **Permission Preset (`permissionPreset`, default `""`)**: Optional initial permission preset (`request-review`, `auto`, or `turbo`) seeded on first container creation into `~/.gemini/config/config.json` (for the VS Code extension) and `~/.gemini/antigravity-cli/settings.json` (for `agy`). Only writes each file when it does not already exist, so persisted changes survive rebuilds. Disabled by default.
 - **VS Code Extension**: `Google.google-antigravity` (to opt out in a project's `devcontainer.json`, add `"-Google.google-antigravity"` to `customizations.vscode.extensions`)
 - **Persistence (`persist`, default `true`)**:
   - Mounts the unified per-devcontainer Docker named volume `config-${devcontainerId}` at `/dc` and stores Antigravity CLI data in `/dc/gemini`.

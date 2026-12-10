@@ -66,6 +66,7 @@ Each feature shares a single unified volume per devcontainer (`config-${devconta
 | --- | --- | --- | --- |
 | `persist` | `boolean` | `true` | Persist `~/.gemini` across rebuilds via `/dc/gemini` in the unified `config-${devcontainerId}` Docker named volume. |
 | `bypassShortcut` | `string` | `""` | Optional shortcut command name in `/usr/local/bin` running `agy --dangerously-skip-permissions` (e.g., `"gem"`). |
+| `permissionPreset` | `string` | `""` | Optional initial permission preset (`"request-review"`, `"auto"`, or `"turbo"`) seeded into `~/.gemini/config/config.json` and `~/.gemini/antigravity-cli/settings.json` only when those files do not already exist. |
 
 #### `codex-cli`
 
