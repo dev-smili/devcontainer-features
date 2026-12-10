@@ -4,6 +4,8 @@ set -eu
 SHARE_DIR="/usr/local/share/github-cli"
 PERSIST_ROOT="/dc"
 PERSIST_DIR="${PERSIST_ROOT}/gh"
+GIT_PERSIST_DIR="${PERSIST_ROOT}/git"
+GIT_PERSIST_CONFIG="${GIT_PERSIST_DIR}/gitconfig"
 CONFIG_FILE="${SHARE_DIR}/config.env"
 
 if [ -f "$CONFIG_FILE" ]; then
@@ -12,7 +14,7 @@ if [ -f "$CONFIG_FILE" ]; then
 fi
 
 if [ "${PERSIST:-true}" != "true" ]; then
-    echo "GitHub CLI persistence disabled; keeping container-local config."
+    echo "GitHub CLI and Git config persistence disabled; keeping container-local config."
     exit 0
 fi
 
@@ -75,4 +77,37 @@ else
         rm -f "$GH_HOME_DIR"
     fi
     ln -s "$PERSIST_DIR" "$GH_HOME_DIR"
+fi
+
+if [ ! -d "$GIT_PERSIST_DIR" ]; then
+    run_privileged install -d -m 0700 "$GIT_PERSIST_DIR" || true
+fi
+
+if [ "$uid" -ne 0 ]; then
+    git_owner_uid="$(stat -c '%u' "$GIT_PERSIST_DIR" 2>/dev/null || echo "")"
+    if [ "$git_owner_uid" != "$uid" ]; then
+        run_privileged chown -R "${uid}:${gid}" "$GIT_PERSIST_DIR" \
+            || echo "WARN: could not chown ${GIT_PERSIST_DIR} to ${uid}:${gid}" >&2
+    fi
+fi
+
+GIT_HOME_CONFIG="${HOME}/.gitconfig"
+if [ -f "$GIT_HOME_CONFIG" ] && [ ! -L "$GIT_HOME_CONFIG" ]; then
+    if [ ! -e "$GIT_PERSIST_CONFIG" ]; then
+        cp -a "$GIT_HOME_CONFIG" "$GIT_PERSIST_CONFIG"
+    fi
+    rm -f "$GIT_HOME_CONFIG"
+elif [ -L "$GIT_HOME_CONFIG" ] && [ "$(readlink "$GIT_HOME_CONFIG")" != "$GIT_PERSIST_CONFIG" ]; then
+    rm -f "$GIT_HOME_CONFIG"
+elif [ -e "$GIT_HOME_CONFIG" ] && [ ! -L "$GIT_HOME_CONFIG" ]; then
+    rm -rf "$GIT_HOME_CONFIG"
+fi
+
+if [ ! -e "$GIT_PERSIST_CONFIG" ]; then
+    : > "$GIT_PERSIST_CONFIG"
+    chmod 0600 "$GIT_PERSIST_CONFIG"
+fi
+
+if [ ! -L "$GIT_HOME_CONFIG" ]; then
+    ln -s "$GIT_PERSIST_CONFIG" "$GIT_HOME_CONFIG"
 fi

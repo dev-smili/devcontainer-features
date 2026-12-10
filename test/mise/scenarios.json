@@ -1,0 +1,24 @@
+{
+    "default_no_persistence": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "mise": {}
+        }
+    },
+    "with_persistence": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "mise": {
+                "persist": true
+            }
+        }
+    },
+    "pinned_version": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "mise": {
+                "version": "2026.12.6"
+            }
+        }
+    }
+}

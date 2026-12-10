@@ -1,0 +1,44 @@
+{
+  "id": "mise",
+  "version": "1.0.0",
+  "name": "mise",
+  "description": "Installs mise (polyglot tool version manager, env manager, and task runner) with shell activation and optional persistence across rebuilds of the same devcontainer.",
+  "documentationURL": "https://github.com/dev-smili/devcontainer-features/tree/main/src/mise",
+  "licenseURL": "https://github.com/dev-smili/devcontainer-features/blob/main/LICENSE",
+  "keywords": [
+    "mise",
+    "rtx",
+    "asdf",
+    "version-manager",
+    "runtime",
+    "cli"
+  ],
+  "options": {
+    "version": {
+      "type": "string",
+      "proposals": [
+        "latest"
+      ],
+      "default": "latest",
+      "description": "mise version to install ('latest' or a specific version, e.g., '2026.12.6')."
+    },
+    "persist": {
+      "type": "boolean",
+      "default": false,
+      "description": "Persist mise installed tools, configuration, cache, and trusted-config state across rebuilds of the same devcontainer via the shared config-${devcontainerId} Docker named volume."
+    }
+  },
+  "mounts": [
+    {
+      "source": "config-${devcontainerId}",
+      "target": "/dc",
+      "type": "volume"
+    }
+  ],
+  "onCreateCommand": {
+    "mise-setup": "/usr/local/share/mise/on-create.sh"
+  },
+  "installsAfter": [
+    "ghcr.io/devcontainers/features/common-utils"
+  ]
+}
