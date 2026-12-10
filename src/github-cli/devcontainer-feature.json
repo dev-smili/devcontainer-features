@@ -1,7 +1,7 @@
 {
   "id": "github-cli",
   "version": "1.0.0",
-  "name": "GitHub CLI",
+  "name": "GitHub CLI with Persistence",
   "description": "Installs GitHub CLI (gh) and optionally persists GitHub CLI login/config and global Git configuration across rebuilds of the same devcontainer.",
   "documentationURL": "https://github.com/dev-smili/devcontainer-features/tree/main/src/github-cli",
   "licenseURL": "https://github.com/dev-smili/devcontainer-features/blob/main/LICENSE",
