@@ -1,0 +1,58 @@
+{
+  "id": "codex-cli",
+  "version": "1.0.0",
+  "name": "Codex CLI",
+  "description": "Installs OpenAI Codex CLI (codex), the OpenAI ChatGPT / Codex VS Code extension, and optionally persists login and configuration across rebuilds of the same devcontainer.",
+  "documentationURL": "https://github.com/dev-smili/devcontainer-features/tree/main/src/codex-cli",
+  "licenseURL": "https://github.com/dev-smili/devcontainer-features/blob/main/LICENSE",
+  "keywords": [
+    "codex",
+    "openai",
+    "chatgpt",
+    "ai",
+    "cli"
+  ],
+  "options": {
+    "version": {
+      "type": "string",
+      "proposals": [
+        "latest"
+      ],
+      "default": "latest",
+      "description": "Codex CLI version to install ('latest' or a specific version, e.g., '0.175.0')."
+    },
+    "persist": {
+      "type": "boolean",
+      "default": true,
+      "description": "Persist Codex CLI authentication, settings, and history across rebuilds of the same devcontainer via the shared config-${devcontainerId} Docker named volume."
+    },
+    "bypassShortcut": {
+      "type": "string",
+      "proposals": [
+        "cx"
+      ],
+      "default": "",
+      "description": "Optional shortcut command name to install in /usr/local/bin that runs codex with --yolo (e.g., 'cx'). Leave empty to disable."
+    }
+  },
+  "mounts": [
+    {
+      "source": "config-${devcontainerId}",
+      "target": "/dc",
+      "type": "volume"
+    }
+  ],
+  "onCreateCommand": {
+    "codex-cli-setup": "/usr/local/share/codex-cli/on-create.sh"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "openai.chatgpt"
+      ]
+    }
+  },
+  "installsAfter": [
+    "ghcr.io/devcontainers/features/common-utils"
+  ]
+}

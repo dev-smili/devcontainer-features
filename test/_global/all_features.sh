@@ -5,11 +5,14 @@ source dev-container-features-test-lib
 
 check "claude binary is installed" command -v claude
 check "agy binary is installed" command -v agy
+check "codex binary is installed" command -v codex
 check "gh binary is installed" command -v gh
+check "smili binary is installed" command -v smili
 check "mise binary is installed" command -v mise
 check "/dc is a single unified mount point" bash -c '[ "$(grep -c " /dc " /proc/mounts)" -eq 1 ] && [ "$(grep -c " /dc/" /proc/mounts)" -eq 0 ]'
 check "~/.claude symlink points to /dc/claude" bash -c '[ "$(readlink "$HOME/.claude")" = "/dc/claude" ]'
 check "~/.gemini symlink points to /dc/gemini" bash -c '[ "$(readlink "$HOME/.gemini")" = "/dc/gemini" ]'
+check "~/.codex symlink points to /dc/codex" bash -c '[ "$(readlink "$HOME/.codex")" = "/dc/codex" ]'
 check "~/.config/gh symlink points to /dc/gh" bash -c '[ "$(readlink "$HOME/.config/gh")" = "/dc/gh" ]'
 check "~/.gitconfig symlink points to /dc/git/gitconfig" bash -c '[ "$(readlink "$HOME/.gitconfig")" = "/dc/git/gitconfig" ]'
 check "~/.local/share/mise symlink points to /dc/mise/data" bash -c '[ "$(readlink "$HOME/.local/share/mise")" = "/dc/mise/data" ]'

@@ -19,7 +19,9 @@ jobs:
         features:
           - claude-code-cli
           - antigravity-cli
+          - codex-cli
           - github-cli
+          - smili-cli
           - mise
         baseImage:
           - mcr.microsoft.com/devcontainers/base:ubuntu
@@ -45,7 +47,9 @@ jobs:
         features:
           - claude-code-cli
           - antigravity-cli
+          - codex-cli
           - github-cli
+          - smili-cli
           - mise
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

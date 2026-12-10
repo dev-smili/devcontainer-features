@@ -1,0 +1,29 @@
+{
+  "id": "smili-cli",
+  "version": "1.0.0",
+  "name": "Smili CLI",
+  "description": "Installs Smili CLI (smili), a standalone CLI of everyday developer utilities, from GitHub Releases with SHA256 verification.",
+  "documentationURL": "https://github.com/dev-smili/devcontainer-features/tree/main/src/smili-cli",
+  "licenseURL": "https://github.com/dev-smili/devcontainer-features/blob/main/LICENSE",
+  "keywords": [
+    "smili",
+    "dev-smili",
+    "cli",
+    "git",
+    "port",
+    "github"
+  ],
+  "options": {
+    "version": {
+      "type": "string",
+      "proposals": [
+        "latest"
+      ],
+      "default": "latest",
+      "description": "Smili CLI version to install ('latest' or a specific version, e.g., '3.0.1')."
+    }
+  },
+  "installsAfter": [
+    "ghcr.io/devcontainers/features/common-utils"
+  ]
+}
