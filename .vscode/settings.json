@@ -1,0 +1,34 @@
+{
+  // Git Settings
+  "git.autofetch": true,
+  "git.confirmSync": false,
+  "git.pruneOnFetch": true,
+  // Editor Settings
+  "editor.emptySelectionClipboard": true,
+  "editor.formatOnSave": true,
+  "editor.rulers": [
+    88
+  ],
+  "editor.tabSize": 2,
+  // Files Settings
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": true,
+  // File Overrides
+  "[plaintext]": {
+    "editor.wordWrap": "bounded",
+    "editor.wordWrapColumn": 88,
+    "editor.rulers": [
+      88
+    ]
+  },
+  "[markdown]": {
+    "editor.wordWrap": "bounded",
+    "editor.wordWrapColumn": 88,
+    "editor.rulers": [
+      88
+    ]
+  },
+  // Extension Settings
+  "extensions.ignoreRecommendations": true
+}
