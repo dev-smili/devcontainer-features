@@ -9,7 +9,8 @@
             "smili-cli": {},
             "mise": {
                 "persist": true
-            }
+            },
+            "integrated-browser-mcp": {}
         }
     }
 }
