@@ -1,0 +1,48 @@
+{
+    "with_claude_and_antigravity_persisted": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "claude-code-cli": {},
+            "antigravity-cli": {},
+            "integrated-browser-mcp": {}
+        }
+    },
+    "with_claude_and_antigravity_no_persistence": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "claude-code-cli": {
+                "persist": false
+            },
+            "antigravity-cli": {
+                "persist": false
+            },
+            "integrated-browser-mcp": {}
+        }
+    },
+    "claude_only": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "integrated-browser-mcp": {
+                "configureClaude": true,
+                "configureAntigravity": false
+            }
+        }
+    },
+    "antigravity_only": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "integrated-browser-mcp": {
+                "configureClaude": false,
+                "configureAntigravity": true
+            }
+        }
+    },
+    "custom_node_command": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "integrated-browser-mcp": {
+                "nodeCommand": "/usr/local/share/nvm/current/bin/node"
+            }
+        }
+    }
+}

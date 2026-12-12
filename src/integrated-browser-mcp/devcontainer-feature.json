@@ -1,0 +1,55 @@
+{
+  "id": "integrated-browser-mcp",
+  "version": "1.0.0",
+  "name": "Integrated Browser MCP",
+  "description": "Installs the Integrated Browser MCP VS Code extension (thimo.integrated-browser-mcp) and pre-configures MCP server entries for Claude Code and Antigravity so browser automation works out of the box with persisted /dc configs.",
+  "documentationURL": "https://github.com/dev-smili/devcontainer-features/tree/main/src/integrated-browser-mcp",
+  "licenseURL": "https://github.com/dev-smili/devcontainer-features/blob/main/LICENSE",
+  "keywords": [
+    "mcp",
+    "browser",
+    "integrated-browser",
+    "claude",
+    "claude-code",
+    "antigravity",
+    "codex",
+    "vscode",
+    "ai"
+  ],
+  "options": {
+    "configureClaude": {
+      "type": "boolean",
+      "default": true,
+      "description": "Pre-configure the integrated-browser-mcp MCP server in Claude Code's config (~/.claude.json or $CLAUDE_CONFIG_DIR/.claude.json) without breaking symlinks or overwriting an existing entry."
+    },
+    "configureAntigravity": {
+      "type": "boolean",
+      "default": true,
+      "description": "Pre-configure the integrated-browser-mcp MCP server in Antigravity's global MCP config (~/.gemini/config/mcp_config.json) without overwriting an existing entry."
+    },
+    "nodeCommand": {
+      "type": "string",
+      "proposals": [
+        "node"
+      ],
+      "default": "node",
+      "description": "Node.js executable command or absolute path used to run ~/.integrated-browser-mcp/mcp-server.mjs (defaults to 'node')."
+    }
+  },
+  "postCreateCommand": {
+    "integrated-browser-mcp-setup": "/usr/local/share/integrated-browser-mcp/post-create.sh"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "thimo.integrated-browser-mcp"
+      ]
+    }
+  },
+  "installsAfter": [
+    "ghcr.io/devcontainers/features/common-utils",
+    "ghcr.io/devcontainers/features/node",
+    "ghcr.io/dev-smili/devcontainer-features/claude-code-cli",
+    "ghcr.io/dev-smili/devcontainer-features/antigravity-cli"
+  ]
+}
