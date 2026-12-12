@@ -11,9 +11,9 @@ check "~/.gitconfig symlink points to /dc/git/gitconfig" bash -c '[ "$(readlink 
 check "persisted gitconfig file exists" test -f "/dc/git/gitconfig"
 check "GIT_CONFIG_GLOBAL is exported in login shell" bash -lc 'test "$GIT_CONFIG_GLOBAL" = "/dc/git/gitconfig"'
 check "git config --global writes to persisted gitconfig" bash -lc '
-    git config --global user.name "Dev Container Test"
-    git config --global user.email "test@example.com"
-    grep -q "Dev Container Test" /dc/git/gitconfig && grep -q "test@example.com" /dc/git/gitconfig
+  git config --global user.name "Dev Container Test"
+  git config --global user.email "test@example.com"
+  grep -q "Dev Container Test" /dc/git/gitconfig && grep -q "test@example.com" /dc/git/gitconfig
 '
 check "~/.gitconfig remains a symlink after git config --global" bash -c '[ "$(readlink "$HOME/.gitconfig")" = "/dc/git/gitconfig" ]'
 
